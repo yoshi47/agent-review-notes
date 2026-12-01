@@ -47,6 +47,21 @@ npx @vscode/vsce package --no-dependencies -o review-notes.vsix
 code --install-extension review-notes.vsix
 ```
 
+## Quick start
+
+1. Run Agent Review Notes: Copy CLI Command from the Command Palette
+2. Paste this into your agent (Claude Code, Codex or any other), with the copied command in place of `<CLI>`:
+
+   ```text
+   I will ask questions on the diff with Agent Review Notes. Its CLI is: <CLI>
+   Every few seconds, run `<CLI> --workspace . list --unanswered`. For each thread it returns,
+   read the thread and the code at its current_line, write a JSON file like
+   [{"reply_to": "<thread id>", "seen": "<id of the last post you read>", "body": "<your answer>"}]
+   and run `<CLI> --workspace . post <that file>`. Keep watching until I tell you to stop.
+   ```
+
+3. Open a changed file from the Source Control view, click `+` next to a line number, and ask. The answer appears in the same thread, with a notification
+
 ## Reading a review
 
 - Cards: Next Card, Previous Card and Next Unread Card are in the Command Palette. Moving past a card with Next Card marks it as read
