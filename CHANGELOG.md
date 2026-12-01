@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Patch Changes
+
+- Added a Quick start with a prompt to paste into your agent, and search keywords for the Marketplace
+
 ## 0.5.0
 
 ### Minor Changes
